@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révision DNB – Formules</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background-color: #f9f9f9; }
+  h1 { color: #333; }
+  .question { margin-bottom: 20px; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .options button { margin: 5px 0; padding: 10px 15px; width: 100%; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+  .correct { background-color: #4CAF50; color: white; }
+  .wrong { background-color: #f44336; color: white; }
+  #score { font-size: 20px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Révision DNB – Formules : Aires, Volumes, Vitesses</h1>
+<div id="quiz"></div>
+<div id="score"></div>
+<script>
+const questions = [
+  {q: "Quelle est la formule de l’aire d’un rectangle ?", options: ["L × l", "2L + 2l", "(L + l)/2", "L²"], answer: 0},
+  {q: "Le périmètre d’un cercle de rayon r est :", options: ["2r", "πr²", "2πr", "r²"], answer: 2},
+  {q: "L’aire d’un triangle est :", options: ["b × h", "(b × h)/2", "(b + h)/2", "2b + 2h"], answer: 1},
+  {q: "Volume d’un cube d’arête a :", options: ["a²", "a³", "6a²", "3a²"], answer: 1},
+  {q: "Volume d’un pavé droit (parallélépipède rectangle) :", options: ["L + l + h", "L² + l² + h²", "L × l × h", "L × l ÷ h"], answer: 2},
+  {q: "Volume d’un cylindre de rayon r et hauteur h :", options: ["πrh", "πr²h", "2πrh", "πr³h"], answer: 1},
+  {q: "Volume d’une pyramide :", options: ["B × h", "(B × h)/3", "(2B × h)/3", "B + h"], answer: 1},
+  {q: "La formule de la vitesse moyenne est :", options: ["v = t/d", "v = d/t", "v = d × t", "v = 1/(t × d)"], answer: 1},
+  {q: "Si une voiture roule à 90 km/h pendant 2 h, quelle distance parcourt-elle ?", options: ["45 km", "180 km", "90 km", "60 km"], answer: 1},
+  {q: "Si un cycliste parcourt 40 km en 2 h, sa vitesse moyenne est :", options: ["20 km/h", "80 km/h", "2 km/h", "0,5 km/h"], answer: 0},
+  {q: "1 L correspond à :", options: ["1 m³", "0,001 m³", "10 m³", "0,01 m³"], answer: 1},
+  {q: "1 h = ? secondes", options: ["360 s", "3 600 s", "36 s", "60 s"], answer: 1},
+  {q: "1 cm³ correspond à :", options: ["1 m³", "1 L", "0,001 L", "0,000001 m³"], answer: 3},
+  {q: "Aire d’un disque de rayon r :", options: ["2πr", "πr²", "πr", "r²"], answer: 1},
+  {q: "Théorème de Pythagore dans un triangle rectangle ABC rectangle en A :", options: ["AB² = BC² + AC²", "BC² = AB² + AC²", "AC² = AB² + BC²", "AB² + AC² = BC"], answer: 1},
+  {q: "Volume d’une sphère de rayon r :", options: ["(4/3)πr³", "2πr³", "πr²", "4πr²"], answer: 0},
+  {q: "Pour passer de km/h à m/s, on :", options: ["× 3,6", "÷ 3,6", "× 60", "÷ 60"], answer: 1},
+  {q: "Une aire s’exprime en :", options: ["m", "m²", "m³", "L"], answer: 1},
+  {q: "Un volume s’exprime en :", options: ["m²", "L", "m³", "Les deux (selon l’unité)"], answer: 3},
+  {q: "Si on agrandit une figure par 2, alors son aire est multipliée par :", options: ["2", "4", "6", "8"], answer: 1}
+];let score = 0; const quizDiv = document.getElementById('quiz');
+
+questions.forEach((qObj, index) => { const qDiv = document.createElement('div'); qDiv.className = 'question'; const questionTitle = document.createElement('h3'); questionTitle.textContent = ${index + 1}. ${qObj.q}; qDiv.appendChild(questionTitle);
+
+const optionsDiv = document.createElement('div'); optionsDiv.className = 'options';
+
+qObj.options.forEach((opt, i) => { const btn = document.createElement('button'); btn.textContent = opt; btn.onclick = () => { if (i === qObj.answer) { btn.className = 'correct'; score++; } else { btn.className = 'wrong'; // montrer la bonne réponse optionsDiv.children[qObj.answer].className = 'correct'; } // désactiver tous les boutons Array.from(optionsDiv.children).forEach(b => b.disabled = true); document.getElementById('score').textContent = Score actuel : ${score}/${questions.length}; }; optionsDiv.appendChild(btn); });
+
+qDiv.appendChild(optionsDiv); quizDiv.appendChild(qDiv); }); </script>
+
+</body>
+</html>
